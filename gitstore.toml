@@ -1,0 +1,9 @@
+version = 1
+platforms = ["windows", "linux"]
+
+[pipeline]
+setup = [["npm", "ci", "--no-audit", "--no-fund"]]
+build = [["npm", "run", "build"]]
+run = ["npm", "run", "start", "--", "--hostname", "127.0.0.1", "--port", "4319"]
+outputs = [".next/BUILD_ID"]
+browser_url = "http://127.0.0.1:4319"
