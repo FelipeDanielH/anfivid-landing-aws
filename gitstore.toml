@@ -1,9 +1,19 @@
 version = 1
-platforms = ["windows", "linux"]
+platforms = ["windows","linux"]
+
+[[requirements]]
+name = "Node.js 22 o superior"
+check = ["node","-e","const [major, minor] = process.versions.node.split('.').map(Number); console.log(process.version); if (!(major >= 22)) process.exitCode = 1;"]
+stages = ["setup","build","run"]
+
+[[requirements]]
+name = "npm"
+check = ["npm","--version"]
+stages = ["setup","build","run"]
 
 [pipeline]
-setup = [["npm", "ci", "--no-audit", "--no-fund"]]
-build = [["npm", "run", "build"]]
-run = ["npm", "run", "start", "--", "--hostname", "127.0.0.1", "--port", "4319"]
+setup = [["npm","ci","--no-audit","--no-fund"]]
+build = [["npm","run","build"]]
+run = ["npm","run","start","--","--hostname","127.0.0.1","--port","4319"]
 outputs = [".next/BUILD_ID"]
 browser_url = "http://127.0.0.1:4319"
